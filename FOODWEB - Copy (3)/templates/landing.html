@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Welcome to CoreCub{% endblock %}
+
+{% block content %}
+<style>
+    /* Full page landing */
+    body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: Arial, sans-serif;
+    }
+
+    .landing-container {
+        height: 100vh; /* full viewport height */
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to bottom, white, #2196f3);
+        color: #333;
+        text-align: center;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    .landing-container h1 {
+        font-size: 5em;
+        margin-bottom: 20px;
+    }
+
+    .landing-container p {
+        font-size: 1.5em;
+        margin-bottom: 20px;
+    }
+
+    .landing-container a {
+        display: inline-block;
+        margin: 10px;
+        padding: 15px 30px;
+        background-color: #2196f3;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 10px;
+        transition: transform 0.2s, background 0.3s;
+    }
+
+    .landing-container a:hover {
+        background-color: #1976d2;
+        transform: scale(1.05);
+    }
+
+    .external-links {
+        margin-top: auto;
+        padding: 50px 0;
+        text-align: center;
+        font-size: 1.2em;
+        color: #333;
+    }
+
+    .external-links a {
+        margin: 0 15px;
+        text-decoration: underline;
+        color: whitesmoke;
+    }
+
+    .external-links a:hover {
+        color:red;
+    }
+</style>
+
+<div class="landing-container">
+    <h1>Welcome to CoreCub</h1>
+    <p>“Share a meal, share a smile,</p>
+<p>Hunger gone for a little while.”.</p>
+  <br>
+  <p>“Give a plate, change a fate.”</p>
+    <div>
+        <a href="{{ url_for('main.signup') }}">Sign Up</a>
+        <a href="{{ url_for('main.login') }}">Login</a>
+        <a href="{{ url_for('main.give_food') }}">Give Food</a>
+        <a href="{{ url_for('main.food_list') }}">View Food List</a>
+    </div>
+
+    <div class="external-links">
+        <h3>External Resources</h3>
+        <a href="https://www.who.int/">WHO</a>
+        <a href="https://www.unicef.org/">UNICEF</a>
+        <a href="https://www.feedingamerica.org/">Feeding America</a>
+    </div>
+</div>
+{% endblock %}

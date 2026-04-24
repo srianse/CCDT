@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(to bottom right, #ffffff, #2196f3);
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    h2 {
+        text-align: center;
+        color: #1565c0;
+        margin-top: 40px;
+        font-size: 2.5em;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    form {
+        max-width: 500px;
+        margin: 50px auto;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        animation: zoomIn 0.6s ease forwards;
+    }
+
+    form p {
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8px;
+        color: #0d47a1;
+        font-size: 1.1em;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+        outline: none;
+        border-color: #2196f3;
+        box-shadow: 0 0 10px rgba(33, 150, 243, 0.4);
+        transform: scale(1.02);
+    }
+
+    input[type="submit"] {
+        background-color: #2196f3;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #1565c0;
+        transform: scale(1.05);
+    }
+
+    a {
+        color: #0d47a1;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        text-decoration: underline;
+        color: #2196f3;
+    }
+    .google-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: white;
+    color: #444;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+    /* Animations */
+    @keyframes zoomIn {
+        0% { transform: scale(0.7); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(-20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<h2>Login</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="POST">
+    <a href="{{ url_for('main.login_google') }}" class="google-btn">
+    Login with Google
+</a>
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.email.label }}<br>
+        {{ form.email(size=32) }}
+          {% for error in form.email.errors %}
+  <p style="color:red">{{ error }}</p>
+{% endfor %}
+    </p>
+    <p>
+    {{ form.password.label }}<br>
+
+    <div style="position: relative; display: inline-block;">
+        {{ form.password(id="password", size=32) }}
+
+        <button type="button"
+                id="togglePassword"
+                style="
+                    position: absolute;
+                    right: 6px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                ">
+            👁
+        </button>
+    </div>
+
+    {% for error in form.password.errors %}
+        <p style="color:red">{{ error }}</p>
+    {% endfor %}
+</p>
+
+    <p>
+        {{ form.remember() }} {{ form.remember.label }}
+    </p>
+    <p>{{ form.submit() }}</p>
+</form>
+<p style="text-align:center;">Don't have an account? <a href="{{ url_for('main.signup') }}">Sign Up here</a></p>
+<script>
+    const passwordInput = document.getElementById("password");
+    const toggleBtn = document.getElementById("togglePassword");
+
+    toggleBtn.addEventListener("click", () => { // => is an arrow function  everything inside this runs when button is clicked 
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            toggleBtn.textContent = "🙈";//changes the button icon to this 
+        } else {
+            passwordInput.type = "password";
+            toggleBtn.textContent = "👁";
+        }
+    });
+</script>
+
+{% endblock %}

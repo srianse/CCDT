@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2>Available Food</h2>
+
+<form method="POST" action="{{ url_for('main.search') }}">
+    <input type="text" name="location" placeholder="Search by location">
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+{% if foods %}
+    {% for food in foods %}
+        <div class="card">
+            <p><b>Description:</b> {{ food.description }}</p>
+            <p><b>Quantity:</b> {{ food.quantity }}</p>
+            <p><b>Location:</b> {{ food.location }}</p>
+            <p><b>Contact:</b> {{ food.contact_number }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No food available.</p>
+{% endif %}
+{% endblock %}

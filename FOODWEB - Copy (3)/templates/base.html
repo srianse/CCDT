@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CoreCub{% endblock %}</title>
+    <style>
+        /* Basic header style */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            width: 100%;
+            background: #2196f3;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #ffeb3b;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<header>
+    <div class="logo">CoreCub</div>
+    <nav>
+        <a href="{{ url_for('main.landing') }}">Home</a>
+        <a href="{{ url_for('main.about') }}">About</a> <!-- Added About link -->
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('main.give_food') }}">Give Food</a>
+            <a href="{{ url_for('main.food_list') }}">View Food List</a>
+            <a href="{{ url_for('main.logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('main.signup') }}">Sign Up</a>
+            <a href="{{ url_for('main.login') }}">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% block content %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p style="color:red">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+    {% endblock %}
+</main>
+</body>
+</html>

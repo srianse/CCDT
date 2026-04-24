@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Give Food{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(to bottom right, #ffffff, #2196f3);
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    h2 {
+        text-align: center;
+        color: #1565c0;
+        margin-top: 40px;
+        font-size: 2.5em;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    form {
+        max-width: 600px;
+        margin: 50px auto;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        animation: zoomIn 0.6s ease forwards;
+    }
+
+    form p {
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8px;
+        color: #0d47a1;
+        font-size: 1.1em;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #2196f3;
+        box-shadow: 0 0 10px rgba(33, 150, 243, 0.4);
+        transform: scale(1.02);
+    }
+
+    input[type="submit"] {
+        background-color: #2196f3;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #1565c0;
+        transform: scale(1.05);
+    }
+
+    /* Animations */
+    @keyframes zoomIn {
+        0% { transform: scale(0.7); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(-20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<h2>Give Food</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.description.label }}<br>
+        {{ form.description(rows=4, cols=50) }}
+    </p>
+    <p>
+        {{ form.quantity.label }}<br>
+        {{ form.quantity(size=32) }}
+    </p>
+    <p>
+        {{ form.location.label }}<br>
+        {{ form.location(size=32) }}
+    </p>
+    <p>
+        {{ form.contact_number.label }}<br>
+        {{ form.contact_number(size=32) }}
+    </p>
+    <p>{{ form.submit() }}</p> <!-- so here the html looks for form and then it comes to know about the route handling the form -->
+</form>
+{% endblock %}

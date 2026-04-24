@@ -1,0 +1,107 @@
+   
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #ffffff;
+        color: #222; 
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 20px;
+        line-height: 1.6;
+    }
+
+    h1, h2 {
+        text-align: center;
+        color: #1b5e20;
+        margin-bottom: 20px;
+    }
+
+    h3 {
+        color: #2e7d32;
+        margin-top: 30px;
+    }
+
+    p {
+        font-size: 1.1em;
+        margin-bottom: 15px;
+    }
+
+    .section {
+        margin-bottom: 40px;
+        padding: 20px;
+        background-color: #e8f5e9;
+        border-left: 6px solid #1b5e20;
+        border-radius: 8px;
+
+        /* Initial state for animation */
+        opacity: 0;
+        transform: scale(0.95);
+        transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .section.visible {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .sdg-symbol {
+        width: 50px;
+        vertical-align: middle;
+        margin-left: 10px;
+    }
+</style>
+
+<div class="container">
+    <h1>About Hunger</h1>
+    <p>Every year, millions of people around the world suffer from hunger. Food insecurity leads to malnutrition, illness, and premature death. Children are particularly vulnerable as hunger affects growth and learning. Poverty, natural disasters, and conflict worsen food scarcity. Hunger is a silent crisis that continues to take countless lives globally.</p>
+
+    <!-- Problem Section -->
+    <div class="section" id="problem-section">
+        <h3>Problem: Hunger in India</h3>
+        <p>India faces a significant hunger challenge with millions of citizens lacking sufficient nutritious food daily. Rural areas are most affected due to poverty and limited access to markets. Malnutrition is common among children and women, leading to health issues. Seasonal food shortages, inflation, and unemployment further aggravate the problem. Hunger remains a major barrier to the nation’s overall development.</p>
+    </div>
+
+    <!-- Consequence Section -->
+    <div class="section" id="consequence-section">
+        <h3>Consequences of Hunger</h3>
+        <p>Chronic hunger weakens the immune system, increasing susceptibility to diseases. Children suffer stunted growth and impaired cognitive development. Adults struggle with reduced productivity and lower income potential. Social instability can increase as communities fight over scarce resources. Hunger perpetuates cycles of poverty, creating generational impacts.</p>
+    </div>
+
+    <!-- Solution / Aim Section -->
+    <div class="section" id="solution-section">
+        <h3>Solution & Our Aim: Zero Hunger 
+            <img src="{{ url_for('static', filename='sdg2.png') }}" alt="SDG 2" class="sdg-symbol">
+        </h3>
+        <p>This website aims to support Sustainable Development Goal 2 (Zero Hunger) by reducing food waste and connecting donors with those in need. We facilitate local food donations, raise awareness about food insecurity, and encourage community participation. Our goal is to ensure that surplus food reaches hungry individuals efficiently. By working together, we can contribute to eradicating hunger in India and globally.</p>
+    </div>
+</div>
+
+<script>
+    // Scroll animation using Intersection Observer
+    document.addEventListener('DOMContentLoaded', function () {
+        const sections = document.querySelectorAll('.section');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Animate only once
+                }
+            });
+        }, {
+            threshold: 0.3 // Trigger when 30% of section is visible
+        });
+
+        sections.forEach(section => observer.observe(section));
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Food List{% endblock %}
+
+{% block content %}
+<style>
+    .food-list-container {
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 20px;
+        text-align: center;
+    }
+    .food-card {
+        background-color: #e3f2fd;
+        margin: 15px;
+        padding: 20px;
+        border-radius: 10px;
+        display: inline-block;/* this is an old approach we use grid or flexbox*/
+        width: 250px;
+        vertical-align: top;/*they make the content look smooth and adjusted*/
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .food-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .food-card h3 {
+        margin-top: 0;
+        color: #1565c0;
+    }
+</style>
+
+<div class="food-list-container">
+    <h1>Available Food Donations</h1>
+
+    {% if foods %}
+        {% for food in foods %}
+        <div class="food-card">
+            <h3>{{ food.description }}</h3>
+            <p><strong>Quantity:</strong> {{ food.quantity }}</p>
+            <p><strong>Location:</strong> {{ food.location }}</p>
+            <p><strong>Contact:</strong> {{ food.contact_number }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No food donations available currently.</p>
+    {% endif %}
+</div>
+{% endblock %}

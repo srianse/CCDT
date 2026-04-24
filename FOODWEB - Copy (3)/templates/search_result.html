@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Search Results{% endblock %}
+
+{% block content %}
+<h2>Search Results for "{{ query }}"</h2>
+{% if foods %}
+<ul>
+    {% for food in foods %}
+        <li>
+            <strong>{{ food.description }}</strong> - {{ food.quantity }} servings - {{ food.location }} - Contact: {{ food.contact_number }}
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No food donations found for this location.</p>
+{% endif %}
+<a href="{{ url_for('main.home') }}">Back to Home</a>
+{% endblock %}

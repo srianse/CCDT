@@ -1,0 +1,29 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Environment files
+.env
+
+# Flask instance folder and local database
+instance/
+instance/data.db
+*.sqlite3
+*.db
+
+# IDE/editor files
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
